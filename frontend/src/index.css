@@ -1,0 +1,6 @@
+/* src/index.css */
+@import "tailwindcss";
+
+/* This tells Tailwind to use the .dark class instead of system preferences */
+@variant dark (&:is(.dark *));
+

@@ -7,7 +7,7 @@ export interface Payload {
 
 export const convert_unit = async (payload:Payload)=> {
     try {
-        const response  = await fetch("http://localhost:2026/unitConverter",{
+        const response  = await fetch("https://unit-converter-backend-kappa.vercel.app/unitConverter",{
             method:"POST",
             headers:{
                 "Content-Type" : "Application/json"

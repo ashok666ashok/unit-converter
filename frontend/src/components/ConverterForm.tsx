@@ -12,6 +12,7 @@ const ConverterForm = ({selectedConverter}:any) => {
   const [error,setError] = useState('');
   const [isDisabled,setIsDisabled] = useState<Boolean>(true)
   const [currentConverter,setCurrentConverter] = useState<number>(selectedConverter)
+  const [isLoading,setIsLoading] = useState<boolean>(false)
   const validateInput = (e:ChangeEvent<HTMLInputElement>) =>{
     const value = e.target.value;
       if (value === "" || /^-?\d*\.?\d*$/.test(value)) {
@@ -21,11 +22,13 @@ const ConverterForm = ({selectedConverter}:any) => {
   
   const convert = async (payload:Payload) =>{
     const res = await convert_unit(payload)
+    
     if(res.status === "error"){
       setError(res.message);
     }else{
       setResult(res.result);
       setError('')
+      setIsLoading(false)
     }
 
   }
@@ -48,7 +51,7 @@ const ConverterForm = ({selectedConverter}:any) => {
           toUnit:toUnit,
           value:inputValue
         }
-        
+        setIsLoading(true);
         convert(payload)
     }    
 
@@ -72,7 +75,16 @@ const ConverterForm = ({selectedConverter}:any) => {
             <div className="to-container w-[50%] h-50 ps-5 flex flex-col gap-2">
               <p className="font-medium">To:</p>
               <div className="flex">
-                <input type="text" value={result} className="p-5 h-10 outline dark:outline-gray-600 dark:bg-gray-700 outline-gray-400 bg-gray-300 rounded-l-lg pointer-events-none" tabIndex={-1} placeholder="Result" readOnly={true}/>
+                <input
+                  type="text"
+                  value={isLoading ? "Converting..." : result}
+                  className={`p-5 h-10 outline dark:outline-gray-600 dark:bg-gray-700 outline-gray-400 bg-gray-300 rounded-l-lg pointer-events-none transition-opacity ${
+                    isLoading ? "animate-pulse text-gray-500 dark:text-gray-400 italic" : ""
+                  }`}
+                  tabIndex={-1}
+                  placeholder="Result"
+                  readOnly={true}
+                />
                 <span className="inline-flex items-center px-4 h-10 dark:outline-gray-600 dark:bg-gray-700 outline-gray-400 outline outline-l-gray-700 bg-gray-300 rounded-r-lg">
                   {(toUnit ? (unitShortForms[toUnit]?unitShortForms[toUnit]:"unit") : "unit")}
                 </span>

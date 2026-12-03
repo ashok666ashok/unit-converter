@@ -9,7 +9,7 @@ const ConverterForm = ({selectedConverter}:any) => {
   const [toUnit,setToUnit] = useState('');
   const [inputValue,setInputValue] = useState('');
   const [result,setResult] = useState<string|number>('');
-  const [error,setError] = useState('');
+  // const [error,setError] = useState('');
   const [isDisabled,setIsDisabled] = useState<Boolean>(true)
   const [currentConverter,setCurrentConverter] = useState<number>(selectedConverter)
   const [isLoading,setIsLoading] = useState<boolean>(false)
@@ -24,10 +24,11 @@ const ConverterForm = ({selectedConverter}:any) => {
     const res = await convert_unit(payload)
     
     if(res.status === "error"){
-      setError(res.message);
+      // setError(res.message);
+      console.log(res.message)
     }else{
       setResult(res.result);
-      setError('')
+      // setError('')
       setIsLoading(false)
     }
 

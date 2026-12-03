@@ -31,3 +31,5 @@ Instead of maintaining $O(N^2)$ direct conversion formulas between every possibl
 ### 2. Frontend Setup
 1. Navigate to the frontend directory and install dependencies (`npm install`).
 2. Start the development server (`npm run dev`).
+
+3. Found this project idea in [https://roadmap.sh/projects/unit-converter]
